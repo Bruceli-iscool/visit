@@ -11,6 +11,20 @@ public class visit {
             if (args.length > 1) {
                 // process arguments
                 // todo
+                if (args[1].equals("-c")) {
+                    // executes a command
+                    try {
+                        ProcessBuilder c = new ProcessBuilder(args[2], path);
+                        Process process = c.start();
+                        c.redirectErrorStream(true);
+                    } catch (Exception e) {
+                        // todo
+                        e.printStackTrace();
+                    }
+                } else if (args[1].equals("-d")) {
+                    // handle directories
+                    // todo
+                }
             } else if (path.equals("-l")) {
                 System.out.println("visit is licensed under the GNU General Public License v3\nNO WARRANTY OF ANY KIND IS PROVIDED!");
             } else if (path.equals("-v")) {
